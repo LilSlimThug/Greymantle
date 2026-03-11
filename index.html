@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GREYMANTLE — Unfiltered gaming journalism, lore deep dives, and culture commentary by Jaxson Burch.">
+<title>GREYMANTLE — Gaming Without a Filter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0a0c;
+  --void:#111115;
+  --panel:#17171c;
+  --edge:#252530;
+  --line:#2e2e3a;
+
+  --white:#f0eff0;
+  --grey:#9090a0;
+  --dim:#555565;
+
+  --red:#e03030;
+  --red-dim:#8c1a1a;
+  --amber:#d4880a;
+  --amber-hi:#f5b030;
+  --green:#1a9a50;
+  --green-hi:#28d870;
+  --blue:#1a60c8;
+  --blue-hi:#4090f0;
+
+  --gold:#c89820;
+  --gold-hi:#f0c840;
+
+  --accent: #e03030;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--ink);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--red);}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--red);
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  overflow:hidden;
+}
+.topbar-ticker{
+  display:flex;align-items:center;gap:16px;
+  white-space:nowrap;overflow:hidden;flex:1;
+}
+.ticker-label{
+  background:rgba(0,0,0,.3);
+  padding:2px 10px;
+  font-weight:700;letter-spacing:.18em;
+  flex-shrink:0;color:#fff;
+}
+.ticker-scroll{
+  display:flex;gap:32px;
+  animation:tickerSlide 40s linear infinite;
+  color:rgba(255,255,255,.9);
+}
+@keyframes tickerSlide{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+.topbar-date{color:rgba(255,255,255,.8);flex-shrink:0;margin-left:24px;}
+
+/* ── HEADER ── */
+.site-header{
+  background:var(--void);
+  border-bottom:2px solid var(--red);
+  padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:1000;
+  height:64px;
+}
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;
+  letter-spacing:.1em;
+  color:var(--white);
+  text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+  line-height:1;
+}
+.logo-dot{
+  width:8px;height:8px;
+  background:var(--red);
+  border-radius:50%;
+  animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+
+.site-nav{display:flex;align-items:center;gap:4px;}
+.nav-link{
+  font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--grey);
+  padding:8px 14px;
+  text-decoration:none;
+  transition:color .2s;
+  cursor:pointer;
+  background:none;border:none;
+}
+.nav-link:hover{color:var(--white);}
+.nav-link.hot{color:var(--red);}
+.nav-cta{
+  background:var(--red);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  padding:8px 18px;
+  border:none;cursor:pointer;
+  transition:background .2s;
+  margin-left:8px;
+  text-decoration:none;
+}
+.nav-cta:hover{background:#c02020;}
+
+/* ── HERO ── */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:0;
+  border-bottom:1px solid var(--line);
+  max-width:1400px;margin:0 auto;
+}
+.hero-main{
+  border-right:1px solid var(--line);
+  padding:0;
+  position:relative;
+  overflow:hidden;
+  min-height:520px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(135deg,#0f0010 0%,#0a0a18 50%,#100806 100%);
+}
+.hero-bg-text{
+  position:absolute;top:-20px;left:-10px;right:0;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22vw;line-height:.85;
+  color:rgba(255,255,255,.015);
+  user-select:none;pointer-events:none;
+  letter-spacing:-.02em;
+}
+.hero-content{padding:40px 40px 36px;position:relative;z-index:2;}
+.hero-category{
+  font-family:'DM Sans',sans-serif;
+  font-size:.65rem;font-weight:700;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-category::before{content:'';width:24px;height:2px;background:var(--red);}
+.hero-headline{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.8rem,3.5vw,2.9rem);
+  line-height:1.1;
+  color:var(--white);
+  margin-bottom:16px;
+  max-width:680px;
+}
+.hero-headline em{font-style:italic;color:var(--amber-hi);}
+.hero-deck{
+  font-size:.97rem;
+  color:var(--grey);
+  line-height:1.7;
+  max-width:600px;
+  margin-bottom:24px;
+}
+.hero-meta{
+  display:flex;align-items:center;gap:16px;
+  font-size:.72rem;color:var(--dim);
+  font-family:'JetBrains Mono',monospace;
+}
+.hero-meta a{color:var(--grey);text-decoration:none;}
+.hero-read{
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;
+  padding:10px 24px;
+  text-decoration:none;
+  transition:background .2s;
+  margin-top:4px;
+}
+.hero-read:hover{background:#c02020;}
+
+/* HERO SIDEBAR */
+.hero-sidebar{display:flex;flex-direction:column;}
+.sidebar-item{
+  padding:20px 22px;
+  border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+  cursor:pointer;
+  transition:background .2s;
+  text-decoration:none;
+  color:inherit;
+}
+.sidebar-item:hover{background:rgba(255,255,255,.02);}
+.sidebar-item:last-child{border-bottom:none;}
+.si-cat{
+  font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);
+}
+.si-cat.amber{color:var(--amber);}
+.si-cat.green{color:var(--green-hi);}
+.si-cat.blue{color:var(--blue-hi);}
+.si-title{
+  font-family:'DM Serif Display',serif;
+  font-size:1rem;line-height:1.3;
+  color:var(--white);
+}
+.si-meta{font-size:.65rem;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+
+/* ── MAIN LAYOUT ── */
+.site-body{
+  max-width:1400px;margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:0;
+}
+.content-col{border-right:1px solid var(--line);}
+.aside-col{padding:32px 24px;}
+
+/* ── SECTION HEADERS ── */
+.sec-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px 16px;
+  border-bottom:1px solid var(--line);
+}
+.sec-hd-label{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:.1em;
+  color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.sec-hd-label::before{content:'';width:3px;height:18px;background:var(--red);}
+.sec-hd-more{
+  font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--red);cursor:pointer;text-decoration:none;background:none;border:none;
+}
+
+/* ── NEWS FEED ── */
+.news-feed{padding:0;}
+.news-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:start;
+  padding:20px 24px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+  transition:background .15s;
+  text-decoration:none;color:inherit;
+}
+.news-item:hover{background:rgba(255,255,255,.02);}
+.news-item.featured{
+  display:block;
+  border-left:3px solid var(--red);
+}
+.ni-cat{
+  font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.ni-cat.lore{color:#9080e0;}
+.ni-cat.review{color:var(--amber);}
+.ni-cat.culture{color:var(--red);}
+.ni-cat.news{color:var(--blue-hi);}
+.ni-cat.opinion{color:var(--green-hi);}
+.ni-title{
+  font-family:'DM Serif Display',serif;
+  font-size:1.05rem;line-height:1.3;
+  color:var(--white);margin-bottom:6px;
+}
+.ni-deck{font-size:.88rem;color:var(--grey);line-height:1.6;margin-bottom:8px;}
+.ni-meta{font-size:.65rem;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+.ni-score{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;line-height:1;
+  flex-shrink:0;width:56px;text-align:center;
+}
+.score-great{color:var(--green-hi);}
+.score-good{color:var(--amber-hi);}
+.score-mid{color:var(--grey);}
+.score-bad{color:var(--red);}
+
+/* ── OPINION STRIP ── */
+.opinion-strip{
+  padding:24px;
+  border-bottom:1px solid var(--line);
+}
+.opinion-card{
+  background:var(--panel);
+  border-left:3px solid var(--red);
+  padding:18px 20px;
+  margin-bottom:12px;
+}
+.oc-label{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.oc-quote{
+  font-family:'DM Serif Display',serif;
+  font-style:italic;
+  font-size:1.05rem;
+  line-height:1.5;
+  color:var(--white);
+  margin-bottom:10px;
+}
+.oc-attr{font-size:.72rem;color:var(--grey);font-family:'JetBrains Mono',monospace;}
+
+/* ── SIDEBAR ── */
+.aside-section{margin-bottom:32px;}
+.aside-hd{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:.95rem;letter-spacing:.1em;
+  color:var(--white);
+  border-bottom:2px solid var(--red);
+  padding-bottom:8px;margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;
+}
+.aside-hd::before{content:'';width:3px;height:14px;background:var(--red);}
+
+.hot-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  display:flex;gap:12px;align-items:flex-start;
+  cursor:pointer;text-decoration:none;color:inherit;
+}
+.hot-item:last-child{border-bottom:none;}
+.hot-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;color:var(--red);
+  width:24px;flex-shrink:0;line-height:1;
+}
+.hot-title{font-size:.88rem;font-weight:500;line-height:1.4;color:var(--white);}
+.hot-meta{font-size:.62rem;color:var(--dim);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+
+/* NEWSLETTER BOX */
+.nl-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:20px;
+}
+.nl-title{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--white);margin-bottom:6px;}
+.nl-sub{font-size:.85rem;color:var(--grey);line-height:1.6;margin-bottom:14px;}
+.nl-input{
+  width:100%;background:var(--ink);
+  border:1px solid var(--line);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;font-size:.9rem;
+  padding:9px 12px;outline:none;
+  transition:border-color .2s;margin-bottom:8px;
+}
+.nl-input:focus{border-color:var(--red);}
+.nl-btn{
+  width:100%;background:var(--red);
+  color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  padding:10px;border:none;cursor:pointer;
+  transition:background .2s;
+}
+.nl-btn:hover{background:#c02020;}
+
+/* SCORE TABLE */
+.score-table{width:100%;border-collapse:collapse;}
+.score-table td,.score-table th{
+  padding:8px 10px;
+  font-size:.82rem;border-bottom:1px solid var(--line);
+  text-align:left;
+}
+.score-table th{
+  font-family:'DM Sans',sans-serif;font-size:.6rem;
+  font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--dim);
+}
+.score-table td:last-child{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
+  text-align:right;
+}
+
+/* ── FILTER TABS ── */
+.filter-tabs{
+  display:flex;gap:0;
+  border-bottom:1px solid var(--line);
+  padding:0 24px;
+  overflow-x:auto;
+}
+.ftab{
+  background:none;border:none;border-bottom:2px solid transparent;
+  font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--dim);padding:12px 16px;cursor:pointer;
+  transition:all .2s;white-space:nowrap;margin-bottom:-1px;
+}
+.ftab:hover{color:var(--white);}
+.ftab.on{color:var(--white);border-bottom-color:var(--red);}
+
+/* ── GENERATE PANEL ── */
+.gen-panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:20px;margin-bottom:16px;
+}
+.gp-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;margin-bottom:14px;color:var(--white);}
+.gp-select,.gp-input{
+  width:100%;background:var(--ink);
+  border:1px solid var(--line);
+  color:var(--white);font-family:'DM Sans',sans-serif;font-size:.88rem;
+  padding:8px 12px;outline:none;transition:border-color .2s;
+  margin-bottom:10px;
+}
+.gp-select:focus,.gp-input:focus{border-color:var(--red);}
+.gp-select option{background:#111115;}
+.gp-btn{
+  width:100%;background:var(--red);
+  color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  padding:10px;border:none;cursor:pointer;transition:background .2s;
+}
+.gp-btn:hover{background:#c02020;}
+.gp-btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ── LOADING ── */
+.loading{display:inline-block;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── GENERATED ARTICLE ── */
+.article-out{
+  background:var(--ink);border:1px solid var(--line);
+  padding:20px;margin-top:12px;
+  font-size:.9rem;line-height:1.8;color:var(--grey);
+  max-height:400px;overflow-y:auto;
+  white-space:pre-wrap;display:none;
+}
+.article-out.show{display:block;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--void);
+  border-top:2px solid var(--line);
+  padding:40px 24px 24px;
+  max-width:1400px;margin:0 auto;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;margin-bottom:32px;
+}
+.footer-brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;letter-spacing:.1em;
+  margin-bottom:10px;
+}
+.footer-about{font-size:.88rem;color:var(--grey);line-height:1.7;margin-bottom:14px;}
+.footer-author{font-size:.78rem;color:var(--dim);font-family:'JetBrains Mono',monospace;}
+.footer-col-title{
+  font-family:'DM Sans',sans-serif;font-size:.65rem;
+  font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);margin-bottom:14px;
+}
+.footer-link{
+  display:block;font-size:.88rem;color:var(--grey);
+  text-decoration:none;margin-bottom:8px;
+  transition:color .2s;cursor:pointer;background:none;border:none;text-align:left;
+}
+.footer-link:hover{color:var(--white);}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.72rem;color:var(--dim);font-family:'JetBrains Mono',monospace;
+}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);
+  z-index:5000;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--void);border:1px solid var(--line);
+  border-top:3px solid var(--red);
+  max-width:760px;width:90%;max-height:85vh;overflow-y:auto;
+  padding:36px 40px;position:relative;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{from{transform:translateY(20px);opacity:0;}to{transform:none;opacity:1;}}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;color:var(--grey);
+  font-size:1.4rem;cursor:pointer;transition:color .2s;
+  font-family:'DM Sans',sans-serif;
+}
+.modal-close:hover{color:var(--white);}
+.modal-cat{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.modal-title{font-family:'DM Serif Display',serif;font-size:1.9rem;line-height:1.15;margin-bottom:16px;}
+.modal-meta{font-size:.72rem;color:var(--dim);font-family:'JetBrains Mono',monospace;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+.modal-body{font-size:.97rem;line-height:1.85;color:var(--grey);}
+.modal-body p{margin-bottom:16px;}
+.modal-body h3{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--white);margin:24px 0 10px;}
+.modal-body .pullquote{
+  border-left:3px solid var(--red);
+  padding:12px 20px;margin:20px 0;
+  font-family:'DM Serif Display',serif;
+  font-style:italic;font-size:1.1rem;
+  color:var(--white);background:var(--panel);
+}
+
+/* ── UTILITY ── */
+.tag{
+  display:inline-block;
+  font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  padding:3px 8px;border:1px solid;margin-right:6px;margin-bottom:4px;
+}
+.tag-red{color:var(--red);border-color:rgba(224,48,48,.35);background:rgba(224,48,48,.07);}
+.tag-amber{color:var(--amber-hi);border-color:rgba(213,136,10,.35);background:rgba(213,136,10,.07);}
+.tag-blue{color:var(--blue-hi);border-color:rgba(64,144,240,.35);background:rgba(64,144,240,.07);}
+.tag-green{color:var(--green-hi);border-color:rgba(40,216,112,.35);background:rgba(40,216,112,.07);}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .hero-sidebar{display:none;}
+  .site-body{grid-template-columns:1fr;}
+  .aside-col{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  .site-header{padding:0 16px;}
+  .site-nav{display:none;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- BREAKING TICKER -->
+<div class="topbar">
+  <div class="topbar-ticker">
+    <span class="ticker-label">LIVE</span>
+    <div class="ticker-scroll" id="ticker">
+      <span>GTA VI delayed again — Rockstar cites "polish" — community skeptical</span>
+      <span>⬥</span>
+      <span>Elden Ring DLC hits 10M sales — FromSoftware's biggest ever</span>
+      <span>⬥</span>
+      <span>Xbox cuts 650 more jobs — Microsoft restructuring continues</span>
+      <span>⬥</span>
+      <span>Black Myth: Wukong wins Game of the Year at multiple ceremonies</span>
+      <span>⬥</span>
+      <span>Concord servers shut down 14 days after launch — $400M loss confirmed</span>
+      <span>⬥</span>
+      <span>Dragon Age: The Veilguard sells below expectations — BioWare future uncertain</span>
+      <span>⬥</span>
+      <span>Nintendo Switch 2 officially announced — Q2 2025 release window</span>
+      <span>⬥</span>
+      <span>Helldivers 2 playerbase drops 95% after patch controversy</span>
+      <span>⬥</span>
+      <!-- Duplicate for seamless loop -->
+      <span>GTA VI delayed again — Rockstar cites "polish" — community skeptical</span>
+      <span>⬥</span>
+      <span>Elden Ring DLC hits 10M sales — FromSoftware's biggest ever</span>
+      <span>⬥</span>
+      <span>Xbox cuts 650 more jobs — Microsoft restructuring continues</span>
+      <span>⬥</span>
+      <span>Black Myth: Wukong wins Game of the Year at multiple ceremonies</span>
+      <span>⬥</span>
+      <span>Concord servers shut down 14 days after launch — $400M loss confirmed</span>
+      <span>⬥</span>
+    </div>
+  </div>
+  <span class="topbar-date" id="liveDate"></span>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    GREYMANTLE
+  </a>
+  <nav class="site-nav">
+    <button class="nav-link" onclick="filterFeed('all')">All</button>
+    <button class="nav-link" onclick="filterFeed('news')">News</button>
+    <button class="nav-link" onclick="filterFeed('review')">Reviews</button>
+    <button class="nav-link" onclick="filterFeed('lore')">Lore</button>
+    <button class="nav-link hot" onclick="filterFeed('culture')">🔥 Culture</button>
+    <button class="nav-link" onclick="filterFeed('opinion')">Opinion</button>
+    <button class="nav-link" onclick="showAdmin()">⚙ Admin</button>
+  </nav>
+  <a class="nav-cta" onclick="document.getElementById('nl-email').focus()">Subscribe</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-main">
+    <div class="hero-bg-text">GM</div>
+    <div class="hero-content">
+      <div class="hero-category">Culture · Opinion</div>
+      <h1 class="hero-headline">The Live Service Era Is Over. <em>Nobody Has Told The Publishers Yet.</em></h1>
+      <p class="hero-deck">Concord killed in 14 days. Suicide Squad abandoned. Anthem forgotten. The data is unambiguous — yet EA, Ubisoft and Activision are still queuing up the next one. Jaxson Burch on why the industry keeps making the same $400M mistake.</p>
+      <div class="hero-meta">
+        <span>Jaxson Burch</span>
+        <span>·</span>
+        <span id="heroDate"></span>
+        <span>·</span>
+        <span>14 min read</span>
+      </div>
+      <a class="hero-read" onclick="openArticle('hero')">Read the full piece →</a>
+    </div>
+  </div>
+  <div class="hero-sidebar">
+    <a class="sidebar-item" onclick="openArticle('elden')">
+      <div class="si-cat">Lore</div>
+      <div class="si-title">What the Shadow of the Erdtree Actually Tells Us About the First Sin</div>
+      <div class="si-meta">Jaxson Burch · 22 min</div>
+    </a>
+    <a class="sidebar-item" onclick="openArticle('gta')">
+      <div class="si-cat amber">News</div>
+      <div class="si-title">GTA VI Delay: Is Rockstar Playing It Safe or Losing Control?</div>
+      <div class="si-meta">Jaxson Burch · 8 min</div>
+    </a>
+    <a class="sidebar-item" onclick="openArticle('xbox')">
+      <div class="si-cat red">Culture</div>
+      <div class="si-title">Xbox Is No Longer a Console Brand. Here's What That Means.</div>
+      <div class="si-meta">Jaxson Burch · 11 min</div>
+    </a>
+    <a class="sidebar-item" onclick="openArticle('bg3')">
+      <div class="si-cat green">Review</div>
+      <div class="si-title">Baldur's Gate 3 — One Year Later: Why It Still Sets the Standard</div>
+      <div class="si-meta">Jaxson Burch · 18 min</div>
+    </a>
+    <a class="sidebar-item" onclick="openArticle('wukong')">
+      <div class="si-cat amber">Review</div>
+      <div class="si-title">Black Myth: Wukong — The Review Nobody Wrote Honestly</div>
+      <div class="si-meta">Jaxson Burch · 16 min</div>
+    </a>
+  </div>
+</div>
+
+<!-- MAIN BODY -->
+<div class="site-body">
+  <div class="content-col">
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      <button class="ftab on" onclick="filterFeed('all',this)">All</button>
+      <button class="ftab" onclick="filterFeed('news',this)">News</button>
+      <button class="ftab" onclick="filterFeed('review',this)">Reviews</button>
+      <button class="ftab" onclick="filterFeed('lore',this)">Lore</button>
+      <button class="ftab" onclick="filterFeed('culture',this)">Culture</button>
+      <button class="ftab" onclick="filterFeed('opinion',this)">Opinion</button>
+    </div>
+
+    <!-- NEWS FEED -->
+    <div id="newsFeed"></div>
+
+    <!-- AI OPINION GENERATOR (PUBLIC) -->
+    <div style="padding:24px;border-top:2px solid var(--line)">
+      <div class="sec-hd" style="padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px">
+        <div class="sec-hd-label">Generate: Ask GREYMANTLE</div>
+      </div>
+      <p style="font-size:.88rem;color:var(--grey);margin-bottom:16px;line-height:1.7">Enter a game or gaming topic and get a GREYMANTLE-style take — the lore, the review lens, and the unfiltered cultural read. All in one.</p>
+      <div class="gen-panel">
+        <div class="gp-title">What Should GREYMANTLE Cover?</div>
+        <select class="gp-select" id="pub-mode">
+          <option value="lore">Deep Lore Analysis</option>
+          <option value="review">Honest Review Take</option>
+          <option value="culture">Culture Commentary</option>
+          <option value="hybrid">Full GREYMANTLE Treatment (all three)</option>
+        </select>
+        <input class="gp-input" id="pub-topic" placeholder="Game title, event, controversy, character, item…" />
+        <button class="gp-btn" id="pub-btn" onclick="generatePublic()">Generate GREYMANTLE Take →</button>
+      </div>
+      <div class="article-out" id="pub-out"></div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="aside-col">
+
+    <!-- TRENDING -->
+    <div class="aside-section">
+      <div class="aside-hd">Trending Now</div>
+      <div id="trendingList"></div>
+    </div>
+
+    <!-- SCORES -->
+    <div class="aside-section">
+      <div class="aside-hd">Recent Scores</div>
+      <table class="score-table">
+        <thead><tr><th>Game</th><th>Score</th></tr></thead>
+        <tbody id="scoreTable"></tbody>
+      </table>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="aside-section">
+      <div class="nl-box">
+        <div class="nl-title">The GREYMANTLE Letter</div>
+        <p class="nl-sub">Weekly. No hype. Just the takes, the lore drops, and the things the industry hopes you won't notice.</p>
+        <input class="nl-input" id="nl-email" type="email" placeholder="your@email.com" />
+        <button class="nl-btn" onclick="subscribe()">Subscribe Free →</button>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="aside-section">
+      <div class="aside-hd">About</div>
+      <p style="font-size:.88rem;color:var(--grey);line-height:1.75">GREYMANTLE is Jaxson Burch's gaming media operation. Lore archaeology. Honest reviews. Unfiltered culture commentary. No press trips. No paid reviews. No filter.</p>
+      <div style="margin-top:12px;font-size:.75rem;color:var(--dim);font-family:'JetBrains Mono',monospace">Founded 2024 · Atlanta, GA</div>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">GREYMANTLE</div>
+      <p class="footer-about">Gaming journalism, lore deep dives, and cultural commentary without a filter. Owned and operated by Jaxson Burch. No sponsored reviews. No industry access that compromises the work.</p>
+      <div class="footer-author">© 2024–2025 Jaxson Burch / GREYMANTLE · All rights reserved</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Coverage</div>
+      <button class="footer-link" onclick="filterFeed('news')">News</button>
+      <button class="footer-link" onclick="filterFeed('review')">Reviews</button>
+      <button class="footer-link" onclick="filterFeed('lore')">Lore</button>
+      <button class="footer-link" onclick="filterFeed('culture')">Culture</button>
+      <button class="footer-link" onclick="filterFeed('opinion')">Opinion</button>
+    </div>
+    <div>
+      <div class="footer-col-title">GREYMANTLE</div>
+      <button class="footer-link" onclick="showAdmin()">Admin Dashboard</button>
+      <button class="footer-link">YouTube Channel</button>
+      <button class="footer-link">Newsletter Archive</button>
+      <button class="footer-link">Media Kit</button>
+      <button class="footer-link">Contact</button>
+    </div>
+    <div>
+      <div class="footer-col-title">Editorial</div>
+      <p style="font-size:.83rem;color:var(--grey);line-height:1.7">GREYMANTLE does not accept payment for review coverage. Sponsorships are disclosed. Opinions are Jaxson Burch's own.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>GREYMANTLE · Jaxson Burch · Atlanta, GA</span>
+    <span>Built for gaming. Built without a filter.</span>
+  </div>
+</footer>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="articleModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-cat" id="m-cat"></div>
+    <h2 class="modal-title" id="m-title"></h2>
+    <div class="modal-meta" id="m-meta"></div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal" style="max-width:960px">
+    <button class="modal-close" onclick="document.getElementById('adminModal').classList.remove('open')">✕</button>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.1em;margin-bottom:4px;color:var(--white)">GREYMANTLE ADMIN</div>
+    <div style="font-size:.7rem;color:var(--dim);font-family:'JetBrains Mono',monospace;margin-bottom:24px">Jaxson Burch · Private Dashboard · <span id="adminDate"></span></div>
+    <div style="text-align:center;padding:40px;color:var(--dim);font-size:.9rem">
+      ⚠ The full admin dashboard is in <strong style="color:var(--white)">admin.html</strong> — open that file in your browser for the complete backend with revenue tracking, content management, subscriber analytics, and sponsorship deals.
+      <br><br>
+      <span style="color:var(--red);font-family:'JetBrains Mono',monospace;font-size:.82rem">→ admin.html</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── DATE ─── */
+const now = new Date();
+const fmt = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('liveDate').textContent = fmt;
+document.getElementById('heroDate').textContent = now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+if(document.getElementById('adminDate')) document.getElementById('adminDate').textContent = fmt;
+
+/* ─── ARTICLES DATA ─── */
+const ARTICLES = [
+  {id:'live',cat:'culture',title:'The Live Service Era Is Over. Nobody Told The Publishers.',deck:'Concord. Suicide Squad. Anthem. The data is unambiguous — and yet publishers keep queuing the next one.',author:'Jaxson Burch',time:'14 min',tags:['industry','live-service','opinion'],
+   body:`<p>Let's start with the numbers, because the numbers don't lie even when the executives do.</p><p>Concord: $400 million in development. 14 days live. Shut down. Sony refunded every purchase and quietly hoped the internet would forget. It didn't.</p><p>Suicide Squad: Kill the Justice League launched to 13,000 concurrent players on Steam. A game with a DC license, a major studio behind it, and hundreds of millions in development costs. Thirteen thousand people.</p><p>Anthem: EA's answer to Destiny. Built over seven years. Abandoned in eighteen months.</p><div class="pullquote">"The publishers are not learning from these failures because the executives who greenlight them are not the ones who pay for them. The developers do."</div><h3>Why Does This Keep Happening?</h3><p>The honest answer is that live service games are not made for players. They are made for spreadsheets. The model promises recurring revenue — the holy grail of any publicly traded company. You don't sell a game once; you sell a subscription to a game, forever.</p><p>The problem is that this only works if the game is good enough that people want to keep paying. Fortnite works. Destiny 2 works, mostly. World of Warcraft worked for fifteen years. These are the exceptions that became the template for an industry that forgot they were exceptions.</p><h3>What Actually Changes Now</h3><p>Single-player games are having a renaissance that the press is barely acknowledging. Baldur's Gate 3. Elden Ring. Shadow of the Erdtree. Astro Bot. Black Myth: Wukong. These are the games people are actually talking about, playing, and remembering.</p><p>The publishers will not change until the shareholders force them to. The shareholders will not force them until the losses become existential. We may be approaching that threshold. We will see.</p><p>In the meantime: stop preordering live service games. Stop buying battle passes for games that haven't proven they deserve your ongoing investment. Vote with your wallet, because it is the only vote that registers in a boardroom.</p>`},
+
+  {id:'elden',cat:'lore',title:"What Shadow of the Erdtree Actually Tells Us About the First Sin",deck:'The DLC isn\'t just more content. It\'s FromSoftware retroactively rewriting what the base game meant.',author:'Jaxson Burch',time:'22 min',tags:['elden-ring','fromsoft','lore'],
+   body:`<p>You have explored the Lands Between. You have killed demigods and gods and things older than gods. You think you understand what happened here.</p><p>You don't. Not yet.</p><p>The Shadow of the Erdtree does not add a chapter to the Elden Ring story. It rewrites the preface. Everything you thought you knew about Marika, about the Erdtree, about the nature of the Elden Ring itself — the DLC complicates all of it in ways that Vaati hasn't finished unpacking and I'm not sure any single video ever could.</p><div class="pullquote">"Miquella didn't leave the Lands Between. He was pushed out. That distinction matters more than anything else in the DLC."</div><h3>What Miquella's Needle Actually Means</h3><p>The item description for Miquella's Needle, available in the base game, tells you that it can "unwind the needle of chaos that has been thrust into the Elden Ring." We assumed this was about the Three Fingers. The DLC suggests it was always about something else.</p><p>Miquella was Marika's favourite. This is established. What is not established — until now — is why that favour curdled into what the Shadow of the Erdtree reveals. The answer requires reading across fifteen item descriptions, three NPC questlines, and one piece of environmental storytelling in Enir-Ilim that almost no one noticed.</p><h3>The Archaeology</h3><p>Look at the throne in Enir-Ilim. Not at Miquella on it. At what's behind it. The carvings predate the Erdtree. They use the same iconography as the Fingerstone ruins in Limgrave — the ones everyone assumed were decoration. They're not decoration. They're a record of what the Elden Ring looked like before Marika.</p><p>FromSoftware does not put things in the environment by accident. They never have. The carvings are telling you that the Elden Ring has been broken and remade before. Marika was not the first to shatter it. She will not be the last.</p>`},
+
+  {id:'gta',cat:'news',title:'GTA VI Delay: Is Rockstar Playing It Safe or Losing Control?',deck:'The delay is the third major schedule shift for the most expensive game ever made. Something is happening inside Rockstar that no one is talking about.',author:'Jaxson Burch',time:'8 min',tags:['gta-vi','rockstar','industry'],
+   body:`<p>GTA VI has been delayed again. Fall 2025 is now the target, and even that is being discussed with the kind of hedged language that suggests Rockstar isn't confident about it either.</p><p>Here is what Rockstar's official statement said: they need more time to deliver "the best possible experience." Here is what that means: something is wrong, and they are not ready to tell us what it is.</p><div class="pullquote">"Rockstar has never shipped a broken game. They have also never shipped a game on time. The question is whether this delay is discipline or dysfunction."</div><h3>The Case for Discipline</h3><p>Rockstar's track record is genuinely extraordinary. Red Dead Redemption 2 is one of the greatest open-world games ever made. GTA V, eleven years old, still has more concurrent players than most new releases. These are games that were delayed, polished, and became generational works.</p><p>If the delay is Rockstar being Rockstar — perfectionist, unhurried, indifferent to quarterly earnings calls — then it is the right call and the game will be better for it.</p><h3>The Case for Concern</h3><p>GTA VI's development budget is reported at $1–2 billion. Take-Two's stock has been volatile. Key developers who worked on RDR2 have departed. The game has been in active development since 2019 and we have seen one trailer. One. For a game this size, at this stage of development, that is unusual.</p><p>I am not saying GTA VI is in trouble. I am saying that the public information is consistent with either "Rockstar being Rockstar" or "something is actually wrong," and we have no way to distinguish between them yet. Watch the next announcement carefully. The language will tell you more than the content.</p>`},
+
+  {id:'xbox',cat:'culture',title:'Xbox Is No Longer a Console Brand. Here\'s What That Means.',deck:'Microsoft\'s strategy shift is complete. Xbox is a publishing label now. The question is whether that\'s a failure or a masterstroke.',author:'Jaxson Burch',time:'11 min',tags:['xbox','microsoft','industry'],
+   body:`<p>Phil Spencer has been saying this for three years. Almost nobody believed him until it became impossible to ignore: Xbox is not a console business anymore. It is a games publishing and subscription business that happens to also sell a box.</p><p>The box is increasingly optional. Sea of Thieves on PS5. Hi-Fi Rush on PS5. Grounded on PS5. Microsoft is putting its first-party games on PlayStation, and the response from the Xbox community has been a mixture of betrayal and grudging acceptance.</p><div class="pullquote">"The GamePass model requires scale that a single platform cannot provide. Microsoft is building the Netflix of gaming. Console exclusivity was never compatible with that goal."</div><h3>What Xbox Actually Is Now</h3><p>Microsoft has 30+ studios after the Activision Blizzard acquisition. They own Call of Duty, World of Warcraft, Diablo, Overwatch, Starfield, Elder Scrolls, Fallout, Forza, Halo. The back catalogue alone is worth more than most game companies.</p><p>GamePass has 34 million subscribers paying $15–20 per month. That is $510 million to $680 million per month in recurring revenue before a single game is sold. This is the business Microsoft is building. The Series X is a peripheral to that business, not the center of it.</p><h3>Is This Good or Bad?</h3><p>For consumers who own Xbox hardware: it's complicated. Your console still works. Your exclusives are still coming. But the sense that Xbox hardware represents a distinct creative vision — that died somewhere around 2022 and Microsoft just took a while to say it out loud.</p><p>For the industry: it's a genuine disruption. Sony will have to respond. They've started — PlayStation PC ports are now standard practice. Nintendo will not respond, because Nintendo doesn't need to, and that is why Nintendo consistently wins.</p>`},
+
+  {id:'bg3',cat:'review',title:'Baldur\'s Gate 3 — One Year Later: Why It Still Sets the Standard',deck:'Every game that has released since BG3 has been measured against it. Most have failed the comparison. Here\'s why that\'s exactly the right standard.',author:'Jaxson Burch',time:'18 min',tags:['bg3','larian','review'],score:10,
+   body:`<p>A year ago I gave Baldur's Gate 3 a 10. I said it was a generational achievement. I said it would be studied in game design courses. I said it was the best RPG ever made.</p><p>I was right. I want to explain exactly why, because "best ever" is a claim that requires defence, and BG3 deserves the rigorous defence.</p><div class="pullquote">"Larian didn't make a game. They made a proof of concept — proof that players can be trusted with genuine choice, that AAA budgets can be spent on depth rather than scale."</div><h3>What BG3 Gets Right That Everyone Else Gets Wrong</h3><p>Every other RPG in the last decade has been converging on the same design philosophy: more map, less consequence. Bigger open world, shallower choices. Ubisoft towers as content delivery systems. Open worlds as collections of icons to clear.</p><p>BG3 went the opposite direction. The map is actually quite small. You can see most of Act 1 in a single session. What makes BG3 feel enormous is that every inch of it is dense with consequence. A choice you make in hour two changes a conversation in hour forty. An NPC you didn't notice in the Druid Grove turns out to be critical to resolving the Nightsong questline.</p><h3>The Honest Criticisms</h3><p>Act 3 is worse than Acts 1 and 2. This is not a minority opinion. The city of Baldur's Gate itself feels rushed — quests that should have three solutions have one, characters whose arcs have been building for thirty hours resolve in ways that feel hurried. Larian has patched and improved it, but the structural issue remains.</p><p>The combat balance is also genuinely broken in places. The Honour Mode difficulty is excellent and necessary — standard difficulty is too easy for anyone who understands the systems. These are real criticisms of a real game. They don't change the score. A game can be a 10 and have flaws. Most great games do.</p><h3>The Verdict, One Year Later</h3><p>Play it. If you haven't, play it now. If you have, play it again with different choices. BG3 is the game that proved the industry's assumptions about what players want were wrong. That matters beyond the game itself.</p>`},
+
+  {id:'wukong',cat:'review',title:"Black Myth: Wukong — The Review Nobody Wrote Honestly",deck:'It won Game of the Year. It was also the most cynically reviewed game of the year. Here\'s an honest account of what it actually is.',author:'Jaxson Burch',time:'16 min',tags:['black-myth','action','review'],score:8,
+   body:`<p>Black Myth: Wukong won multiple Game of the Year awards. It also received a review embargo that prevented any discussion of content beyond the first chapter, was surrounded by a controversy about developer social media that coloured coverage before anyone had played it, and was both over-praised and under-analysed in the same week.</p><p>Let me tell you what the game actually is.</p><div class="pullquote">"Black Myth is a 35-hour boss rush with world-class art direction and a combat system that rewards mastery. It is not an open world. It is not a soulslike. Critics who treated it as either were reviewing the wrong game."</div><h3>What It Gets Right</h3><p>The art direction is genuinely exceptional. Every environment is hand-crafted with a level of visual care that makes even mediocre sections worth walking through slowly. The creature design is rooted in actual Chinese mythology in ways that Western games almost never achieve — not approximations of Eastern aesthetics for Western audiences, but the real thing, made by people who grew up with these stories.</p><p>The boss fights are among the best in the action genre in years. Not the best ever — Elden Ring and Sekiro remain the ceiling — but consistently excellent, inventive, and demanding in exactly the right ways.</p><h3>What It Gets Wrong</h3><p>The open-world sections that exist in chapters three and five are noticeably weaker than the linear sections. Game Science is clearly better at the linear, directed experience than the exploration model they attempted. The story is told almost entirely through item descriptions and loading screen text — a choice that works beautifully for Souls fans and will completely alienate everyone else.</p><h3>The Verdict</h3><p>8/10. Essential for action game fans. Approach it as a curated boss-rush experience, not an exploration game, and it is outstanding. Approach it as anything else and you'll miss the point.</p>`},
+
+  {id:'industry2025',cat:'opinion',title:'2025 Is the Year the AAA Model Breaks. Here\'s My Prediction.',deck:'The data from 2024 is damning. Sales are concentrated at the top and falling everywhere else. Something has to give.',author:'Jaxson Burch',time:'10 min',tags:['industry','aaa','prediction'],
+   body:`<p>I make predictions publicly because accountability matters. Here is my prediction for 2025: at least two major AAA studios that are currently operational will either close or undergo significant restructuring by the end of the year. This is not pessimism. It is pattern recognition.</p><p>2024 saw more studio closures than any year in the last decade. Tango Gameworks — the studio that made Hi-Fi Rush, one of the most acclaimed games of 2023 — was shut down six months after that game released. Arkane Austin, which made Prey, was closed. Roundhouse Studios. Alpha Dog. The list goes on.</p><div class="pullquote">"The AAA business model requires hits. The hit rate has not changed. The cost of a miss has. A mid-tier AAA game that sells 2 million copies used to be a success. At current budgets, it's a crisis."</div><h3>Why the Mid-Tier Is Dying</h3><p>Development costs have scaled with hardware expectations in ways that revenue has not kept pace with. A PS5 game requires higher fidelity than a PS4 game — more artists, more time, more money. The audience has not expanded commensurately. There are not meaningfully more PS5 owners than there were PS4 owners at equivalent points in the cycle.</p><p>The result: games cost more to make, the potential audience is roughly the same size, and the tolerance for anything less than a massive hit has evaporated. Executives who approved $200 million budgets for mid-tier titles are now surprised that those titles needed to sell 10 million copies to be profitable.</p><h3>What Survives</h3><p>The very top (Call of Duty, GTA, FIFA) and the very small (indie games, AA titles) are both fine. It is the expensive middle — the Gotham Knights, the Forspokens, the Foamstars — that is in genuine crisis. The market is telling the industry something. I suspect 2025 is the year enough studios close that the industry actually listens.</p>`},
+];
+
+/* ─── RENDER FEED ─── */
+function renderFeed(filter='all'){
+  const feed = document.getElementById('newsFeed');
+  const items = filter==='all' ? ARTICLES : ARTICLES.filter(a=>a.cat===filter);
+  feed.innerHTML = items.map(a=>`
+    <a class="news-item${a.score?'':''}" onclick="openArticle('${a.id}')" style="display:block;text-decoration:none;color:inherit;">
+      <div style="display:flex;gap:16px;align-items:start">
+        <div style="flex:1">
+          <div class="ni-cat ${a.cat}">${a.cat.toUpperCase()}</div>
+          <div class="ni-title">${a.title}</div>
+          <div class="ni-deck">${a.deck}</div>
+          <div class="ni-meta">${a.author} · ${a.time} read · ${a.tags.map(t=>`<span class="tag tag-${a.cat==='review'?'amber':a.cat==='lore'?'blue':a.cat==='culture'?'red':'green'}">${t}</span>`).join('')}</div>
+        </div>
+        ${a.score ? `<div class="ni-score ${a.score>=9?'score-great':a.score>=7?'score-good':a.score>=5?'score-mid':'score-bad'}">${a.score}<span style="font-size:.6rem;display:block;color:var(--dim);font-family:'DM Sans',sans-serif;font-weight:600">/10</span></div>` : ''}
+      </div>
+    </a>
+  `).join('');
+}
+
+function filterFeed(f,btn){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderFeed(f);
+}
+
+/* ─── TRENDING ─── */
+const TRENDING = [
+  {title:'GTA VI delay: everything we know',meta:'4.2k reads today'},
+  {title:'Xbox putting all games on PS5 — full list',meta:'3.8k reads today'},
+  {title:'Elden Ring DLC lore: the complete guide',meta:'3.1k reads today'},
+  {title:'Why BioWare\'s future is genuinely uncertain',meta:'2.9k reads today'},
+  {title:'Nintendo Switch 2 specs: what we actually know',meta:'2.4k reads today'},
+];
+document.getElementById('trendingList').innerHTML = TRENDING.map((t,i)=>`
+  <div class="hot-item" onclick="alert('Full article coming soon')">
+    <div class="hot-num">${i+1}</div>
+    <div><div class="hot-title">${t.title}</div><div class="hot-meta">${t.meta}</div></div>
+  </div>
+`).join('');
+
+/* ─── SCORES ─── */
+const SCORES=[
+  {g:'Baldur\'s Gate 3',s:'10',c:'score-great'},
+  {g:'Elden Ring: SotE',s:'9',c:'score-great'},
+  {g:'Black Myth: Wukong',s:'8',c:'score-good'},
+  {g:'Astro Bot',s:'9',c:'score-great'},
+  {g:'Dragon Age: Veilguard',s:'6',c:'score-mid'},
+  {g:'Concord',s:'3',c:'score-bad'},
+];
+document.getElementById('scoreTable').innerHTML=SCORES.map(s=>`
+  <tr><td style="color:var(--bone)">${s.g}</td><td class="${s.c}">${s.s}</td></tr>
+`).join('');
+
+/* ─── ARTICLES ─── */
+const CAT_MAP={lore:'Lore',review:'Review',culture:'Culture · Opinion',news:'News',opinion:'Opinion'};
+function openArticle(id){
+  const a = id==='hero' ? ARTICLES[0] : ARTICLES.find(x=>x.id===id);
+  if(!a)return;
+  document.getElementById('m-cat').textContent=CAT_MAP[a.cat]||a.cat;
+  document.getElementById('m-title').textContent=a.title;
+  document.getElementById('m-meta').innerHTML=`By <strong>${a.author}</strong> &nbsp;·&nbsp; ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} &nbsp;·&nbsp; ${a.time} read ${a.score?`&nbsp;·&nbsp; Score: <strong style="color:var(--amber-hi)">${a.score}/10</strong>`:''}`;
+  document.getElementById('m-body').innerHTML=a.body;
+  document.getElementById('articleModal').classList.add('open');
+}
+function closeModal(){document.getElementById('articleModal').classList.remove('open');}
+
+/* ─── ADMIN ─── */
+function showAdmin(){
+  window.open('admin.html','_blank');
+}
+
+/* ─── PUBLIC GENERATOR ─── */
+async function generatePublic(){
+  const mode=document.getElementById('pub-mode').value;
+  const topic=document.getElementById('pub-topic').value.trim();
+  const btn=document.getElementById('pub-btn');
+  const out=document.getElementById('pub-out');
+  if(!topic){out.textContent='Enter a topic first.';out.classList.add('show');return;}
+
+  const modeMap={
+    lore:'a deep lore analysis in the style of Vaati Vidya — slow, reverent, archaeological. Find the hidden history.',
+    review:'an honest game review in the style of Skill Up — fair, specific, no hype, clear verdict.',
+    culture:'an unfiltered cultural commentary in the style of Asmongold meets a serious journalist — direct takes, backed by evidence.',
+    hybrid:'a full GREYMANTLE treatment: open as lore archaeology, pivot to honest review analysis, land on cultural observation. Continuous argument across all three lenses.'
+  };
+
+  btn.disabled=true;btn.textContent='Writing…';
+  out.textContent='';out.classList.add('show');
+
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1200,
+        system:`You are Jaxson Burch, the founder and sole writer of GREYMANTLE, a serious gaming media outlet. Your voice is direct, knowledgeable, and unafraid. You combine Vaati Vidya's lore depth, Skill Up's honest review ethics, and Asmongold's cultural directness. You never use casual filler language. Every sentence is earned. Write 400-600 words.`,
+        messages:[{role:'user',content:`Write ${modeMap[mode]} about: ${topic}`}]
+      })
+    });
+    const d=await r.json();
+    out.textContent=d.content?.map(b=>b.text||'').join('\n')||'No response.';
+  }catch(e){out.textContent=`Error: ${e.message}`;}
+  finally{btn.disabled=false;btn.textContent='Generate GREYMANTLE Take →';}
+}
+
+/* ─── NEWSLETTER ─── */
+function subscribe(){
+  const e=document.getElementById('nl-email').value;
+  if(!e||!e.includes('@')){alert('Enter a valid email.');return;}
+  const subs=JSON.parse(localStorage.getItem('gm_subs')||'[]');
+  if(!subs.includes(e)){subs.push(e);localStorage.setItem('gm_subs',JSON.stringify(subs));}
+  alert(`✓ ${e} subscribed to GREYMANTLE. Welcome.`);
+  document.getElementById('nl-email').value='';
+}
+
+/* ─── CLOSE ON OVERLAY CLICK ─── */
+document.getElementById('articleModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* ─── INIT ─── */
+renderFeed();
+</script>
+</body>
+</html>
